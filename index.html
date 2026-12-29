@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shape Ninja • Motion Arcade</title>
+    <link rel="icon" href="data:," />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body data-state="home">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <symbol id="star" viewBox="0 0 40 40">
+        <path
+          fill="currentColor"
+          fill-rule="evenodd"
+          stroke="none"
+          d="M23 0 25 13 40 23 27 25 17 40 15 27 0 17 13 15ZM20 15 15 20 20 25 25 20Z"
+        />
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14" />
+      </symbol>
+      <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+      <symbol id="cup" viewBox="0 0 24 24">
+        <path d="M6 3h12v6c0 10-12 10-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-5 0h10" />
+      </symbol>
+      <symbol id="camera" viewBox="0 0 24 24">
+        <rect x="2" y="5" rx="2" width="13" height="14" />
+        <path d="m15 10 7-4v12l-7-4Z" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M5 2 22 12 5 22Z" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14" /></symbol>
+      <symbol id="help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3v.2" />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 22C-10 8 6-3 12 6 18-3 34 8 12 22" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+    </svg>
+    <canvas id="scenery"></canvas>
+    <div id="wash"></div>
+    <div id="heroArt" aria-hidden="true"><img alt="" src="ninja.svg" /></div>
+    <div id="game"></div>
+    <canvas id="fx"></canvas>
+    <header>
+      <div id="brand">
+        <svg><use href="#star" /></svg>MOTION ARCADE
+      </div>
+      <nav>
+        <button class="icon" id="pauseBtn" title="Pause (P)" aria-label="Pause" hidden>
+          <svg><use href="#pause" /></svg>
+        </button>
+        <button class="icon" id="audioBtn" title="Sound (M)" aria-label="Sound">
+          <svg><use href="#sound" /></svg>
+        </button>
+        <button class="icon" id="fullBtn" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+          <svg><use href="#expand" /></svg>
+        </button>
+        <button
+          class="icon"
+          id="homeBtn"
+          title="Quit and switch off camera"
+          aria-label="Quit and switch off camera"
+          hidden
+        >
+          <svg><use href="#close" /></svg>
+        </button>
+      </nav>
+    </header>
+    <main id="home">
+      <div class="best">
+        <svg><use href="#cup" /></svg>BEST SCORE <b id="best">0</b>
+      </div>
+      <h1>SHAPE<br /><span>NINJA</span></h1>
+      <p class="hook">Your hands are the blades.</p>
+      <div class="row">
+        <button class="action" id="start">
+          <svg><use href="#camera" /></svg>Play with camera</button
+        ><button id="helpBtn" class="neutral">
+          <svg><use href="#help" /></svg>How to play
+        </button>
+      </div>
+    </main>
+    <aside id="cam" hidden>
+      <video muted playsinline autoplay></video><canvas id="skeleton" width="320" height="240"></canvas>
+      <div id="camBar"><i></i><span id="tracking">Looking for hands</span></div>
+    </aside>
+    <section id="practice" hidden>
+      <div class="tag">WARM-UP</div>
+      <h2>Try a slice</h2>
+      <p>
+        Your palm moves the cursor. Try one hand or both.<br />Move slowly to aim, then swipe quickly
+        through the blue sphere.
+      </p>
+      <p class="small">
+        Dodge red bombs. Missing a shape or hitting a bomb costs one heart.<br /><br />Slice the sphere
+        to start.
+      </p>
+    </section>
+    <div id="hud" hidden>
+      <div id="health">
+        <small>Lives</small>
+        <div id="hearts"></div>
+      </div>
+      <div id="scores">
+        <small>Score</small><strong id="score">0</strong>
+        <div id="charge"><span></span></div>
+        <div id="frenzy">Frenzy 0 / 20</div>
+      </div>
+      <div id="clock">
+        <small>Time</small><strong id="time">1:00</strong>
+        <div id="timer"><span></span></div>
+      </div>
+      <div id="powers"></div>
+    </div>
+    <section id="layer" hidden>
+      <div id="panel">
+        <div id="kicker" class="tag"></div>
+        <h2 id="heading"></h2>
+        <div id="details"></div>
+        <div class="row" id="actions"></div>
+      </div>
+    </section>
+    <div id="count" hidden></div>
+    <div id="fps" hidden></div>
+    <div id="toast" hidden role="status"></div>
+    <div id="failure" hidden></div>
+    <script>
+      if (location.protocol === "file:")
+        (document.getElementById("failure").textContent =
+          "Open this game through localhost. Run python3 start.py from the ShapeNinja folder or use VS Code Live Server."),
+          (document.getElementById("failure").hidden = false);
+    </script>
+    <script src="vendor/p5.min.js"></script>
+    <script type="module" src="src/sketch.js"></script>
+  </body>
+</html>
